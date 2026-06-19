@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cove Cafe | 線上點餐系統</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 桌號輸入畫面 -->
+    <div id="tableModal" class="modal">
+        <div class="modal-content">
+            <h1>☕ Cove Cafe</h1>
+            <p>歡迎光臨</p>
+
+            <div class="table-input-area">
+                <label>請輸入桌號</label>
+                <input
+                    type="number"
+                    id="tableNumber"
+                    placeholder="例如：5"
+                    min="1"
+                >
+            </div>
+
+            <button id="startOrderBtn">
+                開始點餐
+            </button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <h1>Cove Cafe</h1>
+        </div>
+
+        <div class="header-right">
+            <div class="table-info">
+                桌號：
+                <span id="currentTable">-</span>
+            </div>
+
+            <button id="cartBtn">
+                🛒 購物車
+                <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>今日想來點什麼？</h2>
+            <p>
+                Coffee · Milk · Tea · Dessert
+            </p>
+        </div>
+    </section>
+
+    <!-- 搜尋 -->
+    <section class="search-section">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="搜尋商品名稱..."
+        >
+    </section>
+
+    <!-- 分類 -->
+    <section class="filter-section">
+        <button class="filter-btn active" data-category="all">
+            全部商品
+        </button>
+
+        <button class="filter-btn" data-category="coffee">
+            咖啡
+        </button>
+
+        <button class="filter-btn" data-category="milk">
+            鮮奶
+        </button>
+
+        <button class="filter-btn" data-category="tea">
+            茶飲
+        </button>
+
+        <button class="filter-btn" data-category="dessert">
+            甜點
+        </button>
+    </section>
+
+    <!-- 商品區 -->
+    <main>
+
+        <section class="menu-section">
+            <div id="productContainer" class="product-grid">
+
+                <!-- JavaScript 動態產生商品 -->
+
+            </div>
+        </section>
+
+        <!-- 購物車 -->
+        <section id="cartSection" class="cart-section">
+
+            <div class="cart-header">
+                <h2>🛒 購物車</h2>
+
+                <button id="clearCartBtn">
+                    清空購物車
+                </button>
+            </div>
+
+            <div id="cartItems">
+
+                <div class="empty-cart">
+                    尚未加入任何商品
+                </div>
+
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="total-price">
+                    總金額：
+                    <span id="totalPrice">$0</span>
+                </div>
+
+                <button id="submitOrderBtn">
+                    送出訂單
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 感謝訊息 -->
+    <div id="thankYouModal" class="thankyou-modal">
+
+        <div class="thankyou-content">
+
+            <h2>🎉 訂單送出成功</h2>
+
+            <p>
+                感謝您的點餐！
+            </p>
+
+            <p>
+                Cove Cafe 祝您用餐愉快 ☕
+            </p>
+
+            <button id="closeThankYouBtn">
+                確定
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
